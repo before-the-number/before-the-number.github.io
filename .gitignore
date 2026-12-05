@@ -1,0 +1,12 @@
+# Private working notes: never publish
+*brief*
+*Brief*
+notes/
+_private/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
