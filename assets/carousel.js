@@ -1,21 +1,33 @@
 /* Before the Number: carousel. Native swipe on touch (scroll-snap), arrows/keys/wheel on desktop. */
 (function () {
+  var carousel = document.querySelector('.carousel');
   var track = document.querySelector('.track');
-  if (!track) return;
+  if (!track || !carousel) return;
 
   var cards = Array.prototype.slice.call(track.children);
   var prev = document.querySelector('.arrow--prev');
   var next = document.querySelector('.arrow--next');
+  var onward = document.querySelector('.onward');
   var counter = document.querySelector('[data-current]');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots span'));
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var index = 0;
+  var index = -1;
 
   cards.forEach(function (card, i) {
     card.setAttribute('aria-roledescription', 'slide');
     card.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
   });
 
+  /* Let the first card fade in before anything can be swiped */
+  var locked = !reduced;
+  function unlock() {
+    locked = false;
+    carousel.classList.remove('is-locked');
+  }
+  if (locked) setTimeout(unlock, 1300); else unlock();
+
   function goTo(i) {
+    if (locked) return;
     i = Math.max(0, Math.min(cards.length - 1, i));
     track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
   }
@@ -25,12 +37,16 @@
     if (i === index) return;
     var left = cards[index];
     index = i;
+    var atEnd = index === cards.length - 1;
     if (counter) counter.textContent = index + 1;
     if (prev) prev.disabled = index === 0;
-    if (next) next.disabled = index === cards.length - 1;
-    document.body.classList.toggle('is-end', index === cards.length - 1);
+    if (next) next.disabled = atEnd;
+    if (onward) onward.tabIndex = atEnd ? 0 : -1;
+    dots.forEach(function (d, n) { d.classList.toggle('is-current', n === index); });
+    document.body.classList.toggle('is-end', atEnd);
     pauseFilm(left);
   }
+  update();
 
   var ticking = false;
   track.addEventListener('scroll', function () {
@@ -44,10 +60,15 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); goTo(index + 1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target === document.body)) {
+      e.preventDefault();
+      if (index === cards.length - 1 && onward && e.key === 'ArrowRight') return; /* stay put; the arrow is there */
+      goTo(index + 1);
+    }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(index - 1); }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); }
+    else if (e.key === 'Escape') { window.location.href = '/'; }
   });
 
   /* A vertical mouse wheel moves one card at a time. Trackpad side-swipes stay native. */
@@ -61,14 +82,13 @@
     setTimeout(function () { wheelLock = false; }, 650);
   }, { passive: false });
 
-  /* Keep the current card in place when the window is resized or rotated */
   var resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { track.scrollLeft = index * track.clientWidth; }, 100);
   });
 
-  /* Films load YouTube only when played (faster pages, no tracking until then) */
+  /* Films load YouTube only when played */
   document.querySelectorAll('.film').forEach(function (film) {
     var id = film.getAttribute('data-youtube');
     var btn = film.querySelector('.film__play');

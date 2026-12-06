@@ -13,6 +13,10 @@ DOMAIN = "https://beforethenumber.com"
 NAME = "Jude Tan"
 SITE_NAME = "Before the Number"
 
+# Long arrows for moving between pages (distinct from the carousel's chevrons)
+ARROW_LEFT = '<svg class="long-arrow" viewBox="0 0 44 14" aria-hidden="true"><path d="M43 7H2M8 1L2 7l6 6"/></svg>'
+ARROW_RIGHT = '<svg class="long-arrow" viewBox="0 0 44 14" aria-hidden="true"><path d="M1 7h41M36 1l6 6-6 6"/></svg>'
+
 content = json.loads((SITE / "tools" / "content.json").read_text(encoding="utf-8"))
 order = content["order"]
 pages = content["pages"]
@@ -27,7 +31,7 @@ def head(title, description, path, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
-<meta name="theme-color" content="#0D0C0B">
+<meta name="theme-color" content="#A99453">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME}">
@@ -36,7 +40,7 @@ def head(title, description, path, extra=""):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/Pavilion-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">{extra}
 </head>
 """
@@ -107,19 +111,18 @@ def build_page(fig):
     html = head(title, page["description"], f"/{fig}/")
     html += f"""<body class="project">
 <header class="bar">
-  <a class="bar__home" href="/" aria-label="{SITE_NAME}: all numbers">{SITE_NAME}</a>
+  <a class="bar__back" href="/" aria-label="Back to all numbers">{ARROW_LEFT}</a>
   <span class="bar__count" aria-hidden="true"><span data-current>1</span> / {len(cards)}</span>
 </header>
-<main class="carousel" aria-roledescription="carousel" aria-label="{escape(page['title'])}">
+<main class="carousel is-locked" aria-roledescription="carousel" aria-label="{escape(page['title'])}">
   <ol class="track" tabindex="0">
 {body}
   </ol>
   <button class="arrow arrow--prev" type="button" aria-label="Previous card" disabled></button>
   <button class="arrow arrow--next" type="button" aria-label="Next card"></button>
+  <a class="onward" href="/{nxt}/" aria-label="Next project: {nxt}" tabindex="-1">{ARROW_RIGHT}</a>
+  <div class="dots" aria-hidden="true">{''.join('<span></span>' for _ in cards)}</div>
 </main>
-<footer class="next">
-  <a href="/{nxt}/">Next <span class="next__fig">{nxt}</span></a>
-</footer>
 <script src="/assets/carousel.js" defer></script>
 </body>
 </html>
