@@ -18,13 +18,58 @@
     card.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
   });
 
+  /* Keep every line on one line: on very narrow screens, shrink a card's type
+     just enough for its longest line to fit, rather than let the browser re-break it */
+  function fit() {
+    document.querySelectorAll('.card .line').forEach(function (line) {
+      var card = line.parentElement;
+      var cs = getComputedStyle(card);
+      var room = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var current = parseFloat(line.style.getPropertyValue('--fit')) || 1;
+      var widest = 0;
+      line.querySelectorAll('.l').forEach(function (l) {
+        var r = document.createRange();
+        r.selectNodeContents(l);
+        widest = Math.max(widest, r.getBoundingClientRect().width);
+      });
+      var natural = widest / current;             /* width at the normal size */
+      var next = natural > room ? Math.floor(room / natural * 99) / 100 : 1;
+      if (next !== current) {
+        if (next === 1) line.style.removeProperty('--fit');
+        else line.style.setProperty('--fit', next);
+      }
+    });
+  }
+  var fitQueued = false;
+  function queueFit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(function () { fitQueued = false; fit(); });
+  }
+  fit();
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(queueFit);
+    if (document.fonts.load) document.fonts.load('400 1em Manrope').then(queueFit, function () {});
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', queueFit);
+  }
+  window.addEventListener('load', queueFit);
+  if (window.ResizeObserver) new ResizeObserver(queueFit).observe(track);
+
+  /* Sentence-by-sentence fade: plays the first time a card is reached */
+  function show(card) {
+    if (!card || card.classList.contains('is-shown')) return;
+    void card.offsetWidth; /* make sure the starting state is drawn, so the fade plays */
+    card.classList.add('is-shown');
+  }
+
   /* Let the first card fade in before anything can be swiped */
   var locked = !reduced;
   function unlock() {
     locked = false;
     carousel.classList.remove('is-locked');
   }
-  if (locked) setTimeout(unlock, 1300); else unlock();
+  requestAnimationFrame(function () { show(cards[0]); });
+  if (locked) setTimeout(unlock, parseInt(cards[0].getAttribute('data-unlock'), 10) || 1300); else unlock();
 
   function goTo(i) {
     if (locked) return;
@@ -44,6 +89,7 @@
     if (onward) onward.tabIndex = atEnd ? 0 : -1;
     dots.forEach(function (d, n) { d.classList.toggle('is-current', n === index); });
     document.body.classList.toggle('is-end', atEnd);
+    if (left !== undefined) show(cards[index]);
     pauseFilm(left);
   }
   update();
@@ -85,7 +131,7 @@
   var resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { track.scrollLeft = index * track.clientWidth; }, 100);
+    resizeTimer = setTimeout(function () { queueFit(); track.scrollLeft = index * track.clientWidth; }, 100);
   });
 
   /* Films load YouTube only when played */

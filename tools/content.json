@@ -1,124 +1,308 @@
 {
-  "_readme": "Edit copy here, then run: python3 tools/build.py  (from the site folder). Set \"show\": false on any card to hide it. Paste a YouTube video ID into \"youtube\" once each Unlisted upload is live.",
-  "order": ["3", "7.38", "2", "145", "62", "1", "0"],
+  "_readme": "Edit copy here, then run: python3 tools/build.py (from the site folder). In \"text\": \\n is a line break; \\n\\n adds space too. Sentences, and text after a colon at the end of a line, fade in one at a time; | inside a line makes what follows fade in on its own, in place. Paste a YouTube video ID into \"youtube\" once each Unlisted upload is live.",
+  "order": [
+    "3",
+    "7.38",
+    "2",
+    "145",
+    "62",
+    "1",
+    "0"
+  ],
   "pages": {
     "3": {
       "title": "Kia Cerato Forte, GUESSWHATCAR",
       "description": "A year's sales target. Met in 3 months.",
       "cards": [
-        {"text": "A year’s sales target. Met in 3 months."},
-        {"text": "Korean cars. No magic, all meh."},
-        {"text": "At least, that’s how Singaporeans saw them in 2009."},
-        {"text": "Not ideal in a country where your car signals your status."},
-        {"text": "Then the Kia Cerato Forte rolled up."},
-        {"text": "Everything about it screamed ‘European’."},
-        {"text": "Styling. Comfort. Power."},
-        {"text": "Except one thing…"},
-        {"text": "Its badge."},
-        {"text": "So I made the call to hide it."},
-        {"text": "And let people judge it on merit alone."},
-        {"video": {"youtube": "", "thumb": "thumb_3_Kia.jpg", "ratio": "16 / 9", "label": "Case film: GUESSWHATCAR"}}
+        {
+          "text": "A year’s sales target.\nMet in 3 months."
+        },
+        {
+          "text": "Korean cars.\nNo magic, all meh."
+        },
+        {
+          "text": "At least, that’s\nhow Singaporeans\nsaw them in 2009."
+        },
+        {
+          "text": "Not ideal in a country\nwhere your car\nsignals your status."
+        },
+        {
+          "text": "Then the\nKia Cerato Forte\nrolled up."
+        },
+        {
+          "text": "Everything about it\nscreamed ‘European’."
+        },
+        {
+          "text": "Styling.\n\nComfort.\n\nPower."
+        },
+        {
+          "text": "Except one thing."
+        },
+        {
+          "text": "Its badge."
+        },
+        {
+          "text": "So I made the call\nto hide it."
+        },
+        {
+          "text": "And let people judge it\non merit alone."
+        },
+        {
+          "video": {
+            "youtube": "9EnDg3amXPk",
+            "thumb": "thumb_3_Kia.jpg",
+            "ratio": "16 / 9",
+            "label": "Case film: GUESSWHATCAR"
+          }
+        }
       ]
     },
     "7.38": {
       "title": "Dream Big, Singapore",
       "description": "From a forgotten lyric to 7.38 million in total reach.",
       "cards": [
-        {"text": "From a forgotten lyric to 7.38 million in total reach."},
-        {"text": "2025. The year McCANN Singapore turned 50. And the nation, 60."},
-        {"text": "People outside the agency couldn’t care less about our birthday."},
-        {"text": "So I thought: why not mark both with a song?"},
-        {"text": "Now, who better to write it?"},
-        {"text": "Hugh Harrison."},
-        {"text": "The man’s a McCANN alumnus."},
-        {"text": "He also wrote three National Day songs."},
-        {"text": "And a lyric that (curiously) never made the cut."},
-        {"video": {"youtube": "", "thumb": "thumb_7.38_McCann50.jpg", "ratio": "16 / 9", "label": "Case film: Dream Big, Singapore"}}
+        {
+          "text": "From a forgotten lyric\nto 7.38 million\nin total reach."
+        },
+        {
+          "text": "2025.\n\nThe year\nMcCANN Singapore\nturned 50.\n\nAnd the nation, 60."
+        },
+        {
+          "text": "People outside the agency\ncouldn’t care less\nabout our birthday."
+        },
+        {
+          "text": "So I thought:\nwhy not mark both\nwith a song?"
+        },
+        {
+          "text": "Now, who better\nto write it?"
+        },
+        {
+          "text": "Hugh Harrison."
+        },
+        {
+          "text": "The man’s\na McCANN alumnus."
+        },
+        {
+          "text": "He also wrote\nthree National Day songs."
+        },
+        {
+          "text": "And a lyric that\n(curiously) never\nmade the cut."
+        },
+        {
+          "video": {
+            "youtube": "VcAKsj4L-bE",
+            "thumb": "thumb_7.38_McCann50.jpg",
+            "ratio": "16 / 9",
+            "label": "Case film: Dream Big, Singapore"
+          }
+        }
       ]
     },
     "2": {
       "title": "Super ESSENSO, The World-Stopping Taste",
       "description": "From newcomer to the company's No. 2 bestseller.",
       "cards": [
-        {"text": "From newcomer to the company’s No. 2 bestseller."},
-        {"text": "A four-market launch."},
-        {"text": "One Singapore brand taking on a global giant."},
-        {"text": "And the little independent agency I was leading?"},
-        {"text": "We were only meant to support the bigger agency."},
-        {"text": "So, two Goliaths to contend with."},
-        {"text": "But we had an opening."},
-        {"text": "A tagline the client was still waiting for."},
-        {"text": "I cracked it."},
-        {"text": "Next thing we knew, the support act was running the show."},
-        {"video": {"youtube": "", "thumb": "thumb_2_Essenso.jpg", "ratio": "16 / 9", "label": "ESSENSO TVC: The World-Stopping Taste"}},
-        {"ps": "Within a month of launch, we’d exceeded the sales target by 400%."}
+        {
+          "text": "From newcomer\nto the company’s\nNo. 2 bestseller."
+        },
+        {
+          "text": "A four-market launch."
+        },
+        {
+          "text": "One Singapore brand\ntaking on a global giant."
+        },
+        {
+          "text": "And the little\nindependent agency\nI was leading?"
+        },
+        {
+          "text": "We were only\nmeant to support\nthe bigger agency."
+        },
+        {
+          "text": "So, two Goliaths\nto contend with."
+        },
+        {
+          "text": "But we had an opening."
+        },
+        {
+          "text": "A tagline the client\nwas still waiting for."
+        },
+        {
+          "text": "I cracked it."
+        },
+        {
+          "text": "Next thing we knew,\nthe support act\nwas running the show."
+        },
+        {
+          "video": {
+            "youtube": "XGIxJ7qAIfg",
+            "thumb": "thumb_2_Essenso.jpg",
+            "ratio": "16 / 9",
+            "label": "ESSENSO TVC: The World-Stopping Taste"
+          }
+        },
+        {
+          "ps": "We went on to exceed\nthe sales target by 400%\nwithin a month of launch."
+        }
       ]
     },
     "145": {
       "title": "TECNO #ToneProud",
       "description": "Giving people misrepresented by AI a voice. And growing share of voice by 145%.",
       "cards": [
-        {"text": "Giving people misrepresented by AI a voice. And growing share of voice by 145%."},
-        {"text": "AI can take on our biases."},
-        {"text": "Or help us correct them."},
-        {"text": "And a good place to start?"},
-        {"text": "Skin-tone bias in smartphone cameras."},
-        {"text": "A problem inherited from the days of colour film."},
-        {"text": "My take: let those affected have a say."},
-        {"text": "Not just in the conversation."},
-        {"text": "But in the AI meant to represent them."},
-        {"video": {"youtube": "", "thumb": "thumb_145_TECNO.jpg", "ratio": "16 / 9", "label": "Case film: TECNO #ToneProud"}}
+        {
+          "text": "Giving people\nmisrepresented\nby AI a voice.\nAnd growing\nshare of voice\nby 145%."
+        },
+        {
+          "text": "AI can take on\nour biases."
+        },
+        {
+          "text": "Or help us\ncorrect them."
+        },
+        {
+          "text": "And a good place\nto start?"
+        },
+        {
+          "text": "Skin-tone bias\nin smartphone cameras."
+        },
+        {
+          "text": "A problem inherited\nfrom the days\nof colour film."
+        },
+        {
+          "text": "My take:\nlet those affected\nhave a say."
+        },
+        {
+          "text": "Not just\nin the conversation."
+        },
+        {
+          "text": "But in the AI\nmeant to represent them."
+        },
+        {
+          "video": {
+            "youtube": "QcET5_sQa0k",
+            "thumb": "thumb_145_TECNO.jpg",
+            "ratio": "16 / 9",
+            "label": "Case film: TECNO #ToneProud"
+          }
+        }
       ]
     },
     "62": {
       "title": "SEM9 Esports Hotel, The Fan-Powered Sponsorship",
       "description": "Turning fans into sponsors: boosting streamers' revenue by 62%.",
       "cards": [
-        {"text": "Turning fans into sponsors: boosting streamers’ revenue by 62%."},
-        {"text": "What do gamers care about?"},
-        {"text": "Certainly not adverts."},
-        {"text": "But going pro? Landing a brand sponsorship?"},
-        {"text": "Now we’re talking!"},
-        {"text": "There’s just one problem: sponsors don’t come knocking unless you’ve made it."},
-        {"text": "And that’s next to impossible without funding."},
-        {"text": "For coaches. Training. Better gear."},
-        {"text": "A classic catch-22.", "optional": true, "show": true},
-        {"text": "Then I realised streamers had backers all along."},
-        {"text": "Their fans."},
-        {"video": {"youtube": "", "thumb": "thumb_62_SEM9.jpg", "ratio": "16 / 9", "label": "Case film: SEM9, The Fan-Powered Sponsorship"}}
+        {
+          "text": "Turning fans\ninto sponsors:\nboosting streamers’\nrevenue by 62%."
+        },
+        {
+          "text": "What do gamers\ncare about?"
+        },
+        {
+          "text": "Certainly not adverts."
+        },
+        {
+          "text": "But going pro?\n\nLanding\na brand sponsorship?"
+        },
+        {
+          "text": "Now we’re talking!"
+        },
+        {
+          "text": "There’s just one problem:\nsponsors don’t\ncome knocking\nunless you’ve made it."
+        },
+        {
+          "text": "And that’s\nnext to impossible\nwithout funding."
+        },
+        {
+          "text": "For coaches.\n\nTraining.\n\nBetter gear."
+        },
+        {
+          "text": "Then I realised\nstreamers had backers\nall along."
+        },
+        {
+          "text": "Their fans."
+        },
+        {
+          "video": {
+            "youtube": "",
+            "thumb": "thumb_62_SEM9.jpg",
+            "ratio": "16 / 9",
+            "label": "Case film: SEM9, The Fan-Powered Sponsorship"
+          }
+        }
       ]
     },
     "1": {
       "title": "The Lookout Manifesto",
       "description": "1 more play. At the client's request.",
       "cards": [
-        {"text": "1 more play. At the client’s request."},
-        {"text": "Ever heard this before?"},
-        {"text": "“Some folks are so poor, all they have is money.”"},
-        {"text": "Perhaps."},
-        {"text": "But what if money wasn’t what they valued most?"},
-        {"text": "How do you sell them a $12M house, then?"},
-        {"text": "Thoughtfulness. Humility. Prudence."},
-        {"text": "You can’t put a price on what they’d want to pass on."},
-        {"video": {"youtube": "", "thumb": "thumb_1_Manifesto.jpg", "ratio": "16 / 9", "label": "Manifesto: What Wealth Should Mean to You"}},
-        {"ps": "Years later, the voice talent agreed to work with me again. He still remembered this manifesto."}
+        {
+          "text": "1 more play.\nAt the client’s request."
+        },
+        {
+          "text": "Ever heard this before?"
+        },
+        {
+          "text": "“Some folks\nare so poor,\nall they have\nis money.”"
+        },
+        {
+          "text": "What about the wealthy\nwho don’t value\nmoney most?"
+        },
+        {
+          "text": "How would you sell them\na $12 million house, then?"
+        },
+        {
+          "text": "Thoughtfulness.\n\nHumility.\n\nPrudence."
+        },
+        {
+          "text": "What they’d want\nto pass on,\nyou can’t put a price on."
+        },
+        {
+          "video": {
+            "youtube": "rAipWz_e-J0",
+            "thumb": "thumb_1_Manifesto.jpg",
+            "ratio": "16 / 9",
+            "label": "Manifesto: What Wealth Should Mean to You"
+          }
+        },
+        {
+          "ps": "Years later,\nthe voice talent\nturned down other jobs\nto take on one of mine.\nSimply because\nhe remembered\nwhat I wrote."
+        }
       ]
     },
     "0": {
       "title": "About Jude Tan",
       "description": "My haul of Cannes Lions: 0.",
       "cards": [
-        {"text": "My haul of Cannes Lions: 0."},
-        {"text": "Every other number here was earned in the market."},
-        {"text": "I’m Jude. Eighteen years in, still a copywriter at heart."},
-        {"text": "But these days, the words come last."},
-        {"text": "First comes the harder part: working out which problem is worth solving."},
-        {"text": "Then, which idea is worth fighting for. Even when it isn’t mine."},
-        {"text": "Teams change with every brief. That part of the job doesn’t."},
-        {"text": "The rest is making sure their best work gets out the door intact."},
-        {"text": "After hours, I build things of my own: a bedtime story subscription, and a practice helping founders find their voice.", "optional": true, "show": true},
-        {"text": "Got a number that needs moving? Let’s talk.", "contact": {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jtyc"}},
-        {"ps": "Award entries aren’t cheap. Someone has to make the money first.", "optional": true, "show": true}
+        {
+          "text": "My haul\nof Cannes Lions: |0."
+        },
+        {
+          "text": "Every other number here\nwas earned in the market."
+        },
+        {
+          "text": "I’m Jude.\n\nEighteen years in,\nstill a copywriter at heart."
+        },
+        {
+          "text": "But these days,\nthe words come last."
+        },
+        {
+          "text": "First comes\nthe harder part:\nworking out\nwhich problem\nis worth solving."
+        },
+        {
+          "text": "Then, which idea\nis worth fighting for.\n\nEven when it isn’t mine."
+        },
+        {
+          "text": "Teams change\nwith every brief.\n\nThat part\nof the job doesn’t."
+        },
+        {
+          "text": "The rest is making sure\ntheir best work\ngets out the door intact."
+        },
+        {
+          "text": "Got a number\nthat needs moving?\n\nLet’s talk.",
+          "contact": {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/jtyc"
+          }
+        }
       ]
     }
   }
