@@ -113,7 +113,7 @@ def render_text(text, is_first=False):
         gap = False
         prev_end = t.endswith(BEAT_END)
     unlock = int(((delay or 0) + 0.75) * 1000) if is_first else 0
-    return "".join(out), fades, unlock
+    return " ".join(out), fades, unlock  # the spaces keep words apart when read as plain text
 
 
 def card_html(card, fig, is_first, nxt):
