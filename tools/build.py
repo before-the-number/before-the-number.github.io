@@ -38,7 +38,12 @@ def head(title, description, path, extra=""):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMAIN}/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3, 7.38, 2, 145, 62, 1, 0">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{DOMAIN}/assets/share.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -54,7 +59,7 @@ def build_home():
             items.append('    <li class="rule" aria-hidden="true"></li>')
         items.append(f'    <li><a class="figure" href="/{fig}/">{fig}</a></li>')
     html = head(f"{SITE_NAME} · {NAME}",
-                "Jude Tan, creative leader. Seven numbers, and the thinking that came before each one.",
+                "Jude Tan, creative leader and copywriter in Singapore. Eighteen years in. Six results, the thinking that came before each, and one zero.",
                 "/")
     html += f"""<body class="home">
 <main>
